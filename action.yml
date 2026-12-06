@@ -1,0 +1,37 @@
+name: "SLF Guardian check"
+description: "Pre-action security checks on a pull request: vet changed npm/PyPI packages and audit changed source files before merge."
+author: "SLF Guardian"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  api-key:
+    description: "SLF Guardian API key (slf_live_...). Free key with 50 calls: POST https://slfguardian.com/v1/keys"
+    required: true
+  fail-on:
+    description: "Fail the job on this verdict or worse: block, review, warn, never"
+    required: false
+    default: "block"
+  check-packages:
+    description: "Vet changed npm/PyPI packages (true/false)"
+    required: false
+    default: "true"
+  audit-code:
+    description: "Statically audit changed source files (true/false)"
+    required: false
+    default: "true"
+  max-files:
+    description: "Maximum changed source files to audit (1-40)"
+    required: false
+    default: "40"
+
+outputs:
+  verdict:
+    description: "Worst verdict across all checks: pass, warn, review or block"
+  findings:
+    description: "Number of findings across all checks"
+
+runs:
+  using: "node20"
+  main: "dist/index.js"
