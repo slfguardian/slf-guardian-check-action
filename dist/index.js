@@ -14,11 +14,21 @@ const { existsSync, readFileSync, appendFileSync, statSync } = require("node:fs"
 const path = require("node:path");
 
 const API = (process.env.SLF_API_BASE || "https://slfguardian.com").replace(/\/+$/, "");
-const KEY = (process.env.INPUT_API_KEY || "").trim();
-const FAIL_ON = (process.env.INPUT_FAIL_ON || "block").trim().toLowerCase();
-const CHECK_PACKAGES = (process.env.INPUT_CHECK_PACKAGES || "true").trim().toLowerCase() !== "false";
-const AUDIT_CODE = (process.env.INPUT_AUDIT_CODE || "true").trim().toLowerCase() !== "false";
-const MAX_FILES = Math.max(1, Math.min(40, Number(process.env.INPUT_MAX_FILES || 40)));
+
+// GitHub exposes a JS action's inputs as INPUT_<NAME>, uppercased with spaces
+// turned into underscores; hyphens stay, so "api-key" arrives as INPUT_API-KEY.
+function input(name, fallback) {
+  const dashed = `INPUT_${name.toUpperCase().replace(/[ ]/g, "_")}`;
+  const underscored = dashed.replace(/-/g, "_");
+  const value = process.env[dashed] ?? process.env[underscored];
+  return value === undefined || value === "" ? fallback : value;
+}
+
+const KEY = String(input("api-key", "")).trim();
+const FAIL_ON = String(input("fail-on", "block")).trim().toLowerCase();
+const CHECK_PACKAGES = String(input("check-packages", "true")).trim().toLowerCase() !== "false";
+const AUDIT_CODE = String(input("audit-code", "true")).trim().toLowerCase() !== "false";
+const MAX_FILES = Math.max(1, Math.min(40, Number(input("max-files", 40))));
 
 const VERDICT_RANK = { pass: 0, warn: 1, review: 2, block: 3, never: 9 };
 const CODE_EXT = new Set([
