@@ -33,5 +33,5 @@ outputs:
     description: "Number of findings across all checks"
 
 runs:
-  using: "node20"
+  using: "node24"
   main: "dist/index.js"
