@@ -77,7 +77,7 @@ The job summary shows findings with line numbers, for example:
 - 20 calls per minute per key, 40 files / 400 KB per audit, 20 packages per call.
 - A free key includes 500 checks per month; after that the API answers 402 and
   the job tells you so instead of failing silently.
-- Monthly card plans via [Polar](https://polar.sh): **Starter** ($9/month, 2,000 checks — [subscribe](https://buy.polar.sh/polar_cl_HrAM4nYxKI1GIO4cCxioS6yPQVaPfHAQ2UNGB4P5xaC)) and **Team** ($19/month, 10,000 checks — [subscribe](https://buy.polar.sh/polar_cl_nvGicOsZUjkHvuWJ5ZRe5IHUa8XXsosIMmpL713ZAEc)). One API key can be used with this action, [Package Guard](https://slfguardian.com/package-guard), and the [Security API / MCP server](https://slfguardian.com/api). Each product has its own monthly quota of checks.
+- Monthly card plans via [Polar](https://polar.sh): **Starter** ($9/month, 2,000 checks — [subscribe](https://buy.polar.sh/polar_cl_ebeojkhDpqjxXZOnF7uNKwlxKSQQcgJUONiQ848HWNt)) and **Team** ($19/month, 10,000 checks — [subscribe](https://buy.polar.sh/polar_cl_H8KA293QZ5wlX51nyX4T6R9oLtWv5b1W7jsj00MHm0x)). One API key can be used with this action, [Package Guard](https://slfguardian.com/package-guard), and the [Security API / MCP server](https://slfguardian.com/api). Each product has its own monthly quota of checks.
 - With a key, prepaid extra checks cost 0.01 USD each;
   failed calls are not billed.
 
